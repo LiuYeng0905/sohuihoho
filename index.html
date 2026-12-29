@@ -113,14 +113,15 @@ function render(){if(!ready)return;if(!user){renderAuth();return}$("#v").innerHT
  document.querySelectorAll("details").forEach(e=>e.ontoggle=()=>open[e.dataset.k]=e.open)}
 async function excel(){const S={"Dây hụi":all("d").map(d=>({Tên:d.name,"Mệnh giá":d.face,"Số phần":d.slots.length,"Trạng thái":d.status})),"Hội viên":all("m").map(m=>({"Họ tên":m.name,SĐT:m.phone,"Địa chỉ":m.addr})),"Công nợ":cells().filter(c=>c.debt).map(c=>({"Hội viên":name(c.m),Dây:c.d.name,Kỳ:c.k,"Phải đóng":c.due,"Đã đóng":c.paid,"Còn thiếu":c.debt})),"Thu chi":flows().map(f=>({Ngày:vn(f.on),"Nội dung":f.text,Thu:f.in,Chi:f.out}))};
  const w=XLSX.utils.book_new();for(const n in S)XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(S[n]),n);
- if(!dl)return alertBox("Không tải được file ở chế độ xem này.");try{await dl.save({filename:"So hui "+today()+".xlsx",data:new Blob([XLSX.write(w,{type:"array",bookType:"xlsx"})])})}catch(e){}}
+ try{downloadFile("So hui "+today()+".xlsx",new Blob([XLSX.write(w,{type:"array",bookType:"xlsx"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}catch(e){alertBox("Không xuất được Excel: "+e.message)}}
 document.onclick=e=>{const b=e.target.closest("[data-tab],[data-day],[data-mem],[data-pay],[data-hot],[data-per],#add,#ed,#xl,#bk,#logout");if(!b)return;const x=b.dataset;
  if(b.id==="logout"){supa.auth.signOut();return}
  if(x.tab){tab=x.tab;cur=null;q=""}else if(x.day){tab="day";cur=x.day;open=x.go?{[x.go]:true}:{}}else if(x.mem){cur=x.mem}else if(x.per){per=+x.per}
  else if(x.pay){const[k,s]=x.pay.split(",").map(Number);return payForm(R[cur],k,s)}else if(x.hot)return hotForm(R[cur],+x.hot);
  else if(b.id==="xl")return excel();else if(b.id==="bk")return backup();else if(b.id==="ed")return tab==="day"?dayForm(R[cur]):memForm(R[cur]);else return tab==="day"?dayForm():tab==="mem"?memForm():cashForm();
  render();scrollTo(0,0)};
-async function backup(){if(!dl)return alertBox("Không tải được file ở chế độ xem này.");try{await dl.save({filename:"So hui sao luu "+today()+".json",data:new Blob([JSON.stringify(Object.values(R))])})}catch(e){}}
+function downloadFile(filename,blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backup(){try{downloadFile("So hui sao luu "+today()+".json",new Blob([JSON.stringify(Object.values(R),null,2)],{type:"application/json;charset=utf-8"}))}catch(e){alertBox("Không sao lưu được: "+e.message)}}
 document.onchange=async e=>{if(e.target.id!=="rf")return;try{const a=JSON.parse(await e.target.files[0].text()).filter(x=>/^[a-z0-9]+$/.test(x.id)&&"mdhpc".includes(x.t)&&!R[x.id]);for(const x of a)await put(x);alertBox("Đã khôi phục "+a.length+" bản ghi còn thiếu.")}catch(err){alertBox("File sao lưu không hợp lệ.")}};
 document.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches(".row"))e.target.click()};
 (async()=>{
