@@ -2,6 +2,7 @@
 <meta name="claude:search" content="Sổ Hụi là ứng dụng sổ điện tử tiếng Việt để quản lý dây hụi. Người dùng ghi hội viên, kỳ khui, tiền đóng, tiền hốt, công nợ và thu chi, rồi xuất Excel.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js"></script>
 <style>
 :root{--bg:#f5f8f7;--card:#fff;--ink:#17302b;--mute:#647a75;--accent:#0f6b5c;--soft:#e3efec;--red:#b3362d;--amber:#8a5d00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101816;--card:#19231f;--ink:#e4efec;--mute:#93aaa4;--accent:#58c2ad;--soft:#213531;--red:#ff8a7f;--amber:#e8b84a;color-scheme:dark}}
@@ -18,17 +19,20 @@ small{color:var(--mute);display:block}.n{text-align:right;font-weight:650;white-
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}nav button{background:none;flex:1;max-width:140px;padding:4px;font-size:.75rem}nav button.on{background:var(--soft);color:var(--accent)}nav span{display:block;font-size:1.25rem}
 dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(460px,94vw);max-height:88vh;padding:18px}dialog::backdrop{background:#0008}
 .c{height:8px;border-radius:4px;background:var(--accent)}.c.o{background:var(--amber);margin-top:3px}
+.auth{max-width:420px;margin:9vh auto 0;background:var(--card);padding:22px;border-radius:18px}.auth h1{margin-top:0}.auth p{color:var(--mute)}.auth .bar>*{flex:1}.account{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.account small{overflow-wrap:anywhere}
 @media print{nav,.bar,.pri{display:none}}
 </style></head><body><main id="v">Đang mở sổ…</main><nav id="nav"></nav><dialog id="dg"></dialog>
 <script>
-let R={},tab="home",cur=null,q="",per=7,db=null,path="",ready=false,dl=null;
+let R={},tab="home",cur=null,q="",per=7,ready=false,supa=null,user=null,channel=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const fm=n=>Math.round(n||0).toLocaleString("vi-VN")+" đ",sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
 const vn=s=>s?s.split("-").reverse().join("/"):"";
 const all=t=>Object.values(R).filter(x=>x.t===t&&!x.void),name=id=>R[id]?.name||"?";
 async function put(o){o.id??=o.t+Date.now().toString(36)+Math.random().toString(36).slice(2,6);R[o.id]=o;render();
- if(db)try{await db.doc(path+"/"+o.id).set(o)}catch(e){alertBox("Chưa lưu được. Hãy kiểm tra mạng rồi nhập lại.")}}
+ if(!supa||!user){alertBox("Anh cần đăng nhập để lưu dữ liệu.");return}
+ const {error}=await supa.from("app_records").upsert({user_id:user.id,id:o.id,record_type:o.t,data:o,updated_at:new Date().toISOString()},{onConflict:"user_id,id"});
+ if(error){console.error(error);alertBox("Chưa lưu được: "+error.message)}}
 function alertBox(m){const d=$("#dg");d.innerHTML=`<p>${esc(m)}</p><button class="pri">Đóng</button>`;d.querySelector("button").onclick=()=>d.close();d.open||d.showModal()}
 /* field: [key,label,type,value,options] */
 function form(title,fields,save){const d=$("#dg");d.innerHTML=`<h2>${esc(title)}</h2>`+fields.map(([k,l,t="text",v="",o])=>`<label>${l}${t==="select"?`<select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}"${a==v?" selected":""}>${esc(b)}</option>`).join("")}</select>`:t==="area"?`<textarea name="${k}" rows="6">${esc(v)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(v)}"${t==="number"?' min="0" inputmode="numeric"':""}>`}</label>`).join("")+`<p class="r" id="er"></p><div class="bar"><button class="pri" id="ok">Lưu</button><button id="no">Hủy</button></div>`;
@@ -77,14 +81,41 @@ function view(){const C=cells(),F=flows(),debts=C.filter(c=>c.debt),fee=sum(all(
  if(tab==="debt")return`<h1>Công nợ</h1>`+search()+list(debts.filter(c=>match(name(c.m)+" "+c.d.name+" "+vn(date(c.d,c.k)))).map(c=>row(name(c.m),`${c.d.name}, kỳ ${c.k}, ${vn(date(c.d,c.k))}. ${c.st}: ${fm(c.paid)} / ${fm(c.due)}`,fm(c.debt),"r",`data-day="${c.d.id}" data-go="${c.k}"`)),"Không có ai đang nợ.");
  return`<h1>Thu chi</h1><div class="bar"><button class="pri" id="add">Ghi thu chi</button></div>`+search()+list(F.filter(f=>match(f.text+" "+vn(f.on))).map(f=>row(f.text,vn(f.on),(f.in?"+":"−")+fm(f.in||f.out),f.in?"g":"a")),"Chưa có giao dịch.")}
 let open={};
+function renderAuth(message=""){
+ $("#nav").innerHTML="";
+ $("#v").innerHTML=`<section class="auth"><h1>Sổ Hụi</h1><p>Đăng nhập để quản lý sổ hụi và đồng bộ dữ liệu riêng của anh.</p>
+ <label>Email<input id="authEmail" type="email" autocomplete="username" placeholder="Email của anh"></label>
+ <label>Mật khẩu<input id="authPass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"></label>
+ <p id="authMsg" class="r">${esc(message)}</p>
+ <div class="bar"><button class="pri" id="login">Đăng nhập</button><button id="signup">Tạo tài khoản</button></div>
+ <small>Mỗi tài khoản chỉ xem và sửa được dữ liệu của chính mình.</small></section>`;
+ const msg=t=>$("#authMsg").textContent=t;
+ const values=()=>({email:$("#authEmail").value.trim(),password:$("#authPass").value});
+ $("#login").onclick=async()=>{const {email,password}=values();if(!email||!password)return msg("Nhập email và mật khẩu.");const {error}=await supa.auth.signInWithPassword({email,password});if(error)msg(error.message)};
+ $("#signup").onclick=async()=>{const {email,password}=values();if(!email||password.length<6)return msg("Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.");const {data,error}=await supa.auth.signUp({email,password});if(error)return msg(error.message);if(!data.session)msg("Tài khoản đã tạo. Anh kiểm tra email để xác nhận, sau đó đăng nhập.");else msg("Đã tạo tài khoản.")};
+}
+async function loadUser(u){
+ user=u;R={};ready=false;render();
+ const {data,error}=await supa.from("app_records").select("id,record_type,data").eq("user_id",u.id);
+ if(error){ready=true;renderAuth("Không tải được dữ liệu: "+error.message);return}
+ (data||[]).forEach(x=>{if(x.data&&x.id)R[x.id]=x.data});
+ if(channel)supa.removeChannel(channel);
+ channel=supa.channel("app_records_"+u.id).on("postgres_changes",{event:"*",schema:"public",table:"app_records",filter:"user_id=eq."+u.id},payload=>{
+  if(payload.eventType==="DELETE")delete R[payload.old.id];
+  else if(payload.new?.data)R[payload.new.id]=payload.new.data;
+  render();
+ }).subscribe();
+ ready=true;render();
+}
 function loi(d){let t=0;const L=all("h").filter(h=>h.d===d.id&&h.bid>0).sort((a,b)=>a.k-b.k).map(h=>{t+=h.bid;return row(`Kỳ ${h.k}, ${vn(date(d,h.k))}`,`Kêu ${fm(h.bid)}, đóng ${fm(d.face-h.bid)}. Cộng dồn ${fm(t)}`,"+"+fm(h.bid),"g")});return`<details data-k="loi"${open.loi?" open":""}><summary style="padding:12px 0;cursor:pointer"><b>Lời mỗi ngày</b> (1 phần sống)<small>Đã ghi ${L.length} kỳ, cộng ${fm(t)}</small></summary>`+list(L.reverse(),"Chưa có số.")+`</details>`}
-function render(){if(!ready)return;$("#v").innerHTML=(db?"":`<p class="r">Đang dùng thử: dữ liệu sẽ mất khi đóng trang.</p>`)+view();$("#nav").innerHTML=[["home","🏠","Tổng quan"],["day","📒","Dây hụi"],["mem","👥","Hội viên"],["debt","⏳","Công nợ"],["cash","💵","Thu chi"]].map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}"><span>${i}</span>${l}</button>`).join("");
+function render(){if(!ready)return;if(!user){renderAuth();return}$("#v").innerHTML=`<div class="account"><small>Đang đăng nhập: ${esc(user.email||"")}</small><button id="logout">Đăng xuất</button></div>`+view();$("#nav").innerHTML=[["home","🏠","Tổng quan"],["day","📒","Dây hụi"],["mem","👥","Hội viên"],["debt","⏳","Công nợ"],["cash","💵","Thu chi"]].map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}"><span>${i}</span>${l}</button>`).join("");
  const i=$("#q");if(i)i.oninput=()=>{q=i.value;const p=i.selectionStart;render();$("#q").focus();$("#q").setSelectionRange(p,p)};
  document.querySelectorAll("details").forEach(e=>e.ontoggle=()=>open[e.dataset.k]=e.open)}
 async function excel(){const S={"Dây hụi":all("d").map(d=>({Tên:d.name,"Mệnh giá":d.face,"Số phần":d.slots.length,"Trạng thái":d.status})),"Hội viên":all("m").map(m=>({"Họ tên":m.name,SĐT:m.phone,"Địa chỉ":m.addr})),"Công nợ":cells().filter(c=>c.debt).map(c=>({"Hội viên":name(c.m),Dây:c.d.name,Kỳ:c.k,"Phải đóng":c.due,"Đã đóng":c.paid,"Còn thiếu":c.debt})),"Thu chi":flows().map(f=>({Ngày:vn(f.on),"Nội dung":f.text,Thu:f.in,Chi:f.out}))};
  const w=XLSX.utils.book_new();for(const n in S)XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(S[n]),n);
  if(!dl)return alertBox("Không tải được file ở chế độ xem này.");try{await dl.save({filename:"So hui "+today()+".xlsx",data:new Blob([XLSX.write(w,{type:"array",bookType:"xlsx"})])})}catch(e){}}
-document.onclick=e=>{const b=e.target.closest("[data-tab],[data-day],[data-mem],[data-pay],[data-hot],[data-per],#add,#ed,#xl,#bk");if(!b)return;const x=b.dataset;
+document.onclick=e=>{const b=e.target.closest("[data-tab],[data-day],[data-mem],[data-pay],[data-hot],[data-per],#add,#ed,#xl,#bk,#logout");if(!b)return;const x=b.dataset;
+ if(b.id==="logout"){supa.auth.signOut();return}
  if(x.tab){tab=x.tab;cur=null;q=""}else if(x.day){tab="day";cur=x.day;open=x.go?{[x.go]:true}:{}}else if(x.mem){cur=x.mem}else if(x.per){per=+x.per}
  else if(x.pay){const[k,s]=x.pay.split(",").map(Number);return payForm(R[cur],k,s)}else if(x.hot)return hotForm(R[cur],+x.hot);
  else if(b.id==="xl")return excel();else if(b.id==="bk")return backup();else if(b.id==="ed")return tab==="day"?dayForm(R[cur]):memForm(R[cur]);else return tab==="day"?dayForm():tab==="mem"?memForm():cashForm();
@@ -92,6 +123,16 @@ document.onclick=e=>{const b=e.target.closest("[data-tab],[data-day],[data-mem],
 async function backup(){if(!dl)return alertBox("Không tải được file ở chế độ xem này.");try{await dl.save({filename:"So hui sao luu "+today()+".json",data:new Blob([JSON.stringify(Object.values(R))])})}catch(e){}}
 document.onchange=async e=>{if(e.target.id!=="rf")return;try{const a=JSON.parse(await e.target.files[0].text()).filter(x=>/^[a-z0-9]+$/.test(x.id)&&"mdhpc".includes(x.t)&&!R[x.id]);for(const x of a)await put(x);alertBox("Đã khôi phục "+a.length+" bản ghi còn thiếu.")}catch(err){alertBox("File sao lưu không hợp lệ.")}};
 document.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches(".row"))e.target.click()};
-(async()=>{const c=window.claude;if(c){dl=await c.use("downloads");const d=await c.use("db"),u=await c.use("user");if(d&&u){db=d;path="data/users/"+await u.id();
- db.collection(path).onSnapshot(s=>{R={};s.docs.forEach(x=>R[x.id]={...x.data()});ready=true;render()},()=>{$("#v").textContent="Không đọc được sổ. Hãy tải lại trang."});return}}ready=true;render()})();
+(async()=>{
+ const PROJECT_URL="https://ejqxleifoviyitzvlzbf.supabase.co";
+ const PUBLISHABLE_KEY="sb_publishable__9bHjjADaOGMttlIHI7ngw_ZyAp-xxI";
+ supa=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY);
+ const {data:{session},error}=await supa.auth.getSession();
+ if(error){ready=true;renderAuth(error.message);return}
+ if(session?.user)await loadUser(session.user);else{ready=true;renderAuth()}
+ supa.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){user=null;R={};ready=true;if(channel){supa.removeChannel(channel);channel=null}render()}
+  else if(session?.user&&user?.id!==session.user.id)loadUser(session.user);
+ });
+})();
 </script></body></html>
