@@ -131,6 +131,72 @@ nav button.on{background:#e8f2e9;color:#347b61}
 @media(min-width:680px){.overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.balance-card{padding:22px 24px 17px}}
 @media(max-width:420px){.welcome h1{font-size:1.55rem}.balance-card{padding:17px}.overview-tile{padding:11px;grid-template-columns:32px 1fr;gap:1px 8px}.tile-icon{width:32px;height:32px}.panel-heading{align-items:flex-start}.cash-row-top{align-items:flex-start;flex-direction:column;gap:2px}.cash-row-top small{text-align:left}}
 
+
+/* Apple-inspired refinement: quiet surfaces, precise typography, restrained accents */
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#86868b;--accent:#0071e3;--soft:#eaf3fd;--line:#e5e5ea;color-scheme:light}
+body{background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em}
+main{max-width:940px;padding-top:28px}
+.account{background:transparent;border:0;padding:0 2px 18px;color:#86868b}
+.account button{background:#fff;border:1px solid #e5e5ea;color:#424245;border-radius:999px;padding:8px 14px;min-height:36px;font-size:.8rem}
+.welcome{padding:12px 2px 22px}
+.welcome h1{font-size:clamp(1.8rem,4vw,2.35rem);font-weight:720;letter-spacing:-.055em;color:#1d1d1f}
+.welcome p{color:#86868b;font-size:.96rem;letter-spacing:0}
+.eyebrow{color:#86868b;font-size:.66rem;letter-spacing:.13em;font-weight:750}
+.welcome-mark{background:#fff;border:1px solid #e8e8ed;border-radius:19px;box-shadow:0 4px 16px #00000008}
+.balance-card{background:linear-gradient(135deg,#202124 0%,#34363a 100%);border:1px solid #424449;border-radius:25px;padding:23px 24px 18px;box-shadow:0 12px 30px #00000012;margin-bottom:30px}
+.balance-top{color:#c9c9ce;font-size:.9rem}
+.balance-icon{background:#ffffff16;border:1px solid #ffffff14;border-radius:12px}
+.balance-card>strong{font-size:clamp(2rem,5vw,2.65rem);font-weight:700;letter-spacing:-.055em}
+.balance-card>small,.balance-bottom{color:#bfc0c5}
+.balance-bottom{border-color:#ffffff20}
+.balance-bottom b{color:#fff;font-weight:650}
+.section-heading h2,.quick-actions h2,.home-panel h2{color:#1d1d1f;letter-spacing:-.035em;font-weight:680}
+.overview-grid{gap:12px;margin-bottom:30px}
+.overview-tile{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:16px;min-height:120px;box-shadow:0 2px 8px #00000004;transition:transform .18s,box-shadow .18s}
+.overview-tile:hover{box-shadow:0 7px 22px #0000000b;transform:translateY(-1px)}
+.tile-icon{border-radius:12px}
+.tile-icon.mint{background:#eaf5ee;color:#287a4b}
+.tile-icon.peach{background:#fff1e8}
+.tile-icon.rose{background:#fff0f0}
+.tile-icon.butter{background:#fff7df}
+.overview-tile b{color:#1d1d1f;font-size:1.13rem;font-weight:680;letter-spacing:-.025em}
+.tile-label{color:#6e6e73;font-size:.77rem}
+.overview-tile small{color:#98989d}
+.quick-actions{margin-bottom:28px}
+.quick-grid{gap:10px;margin-top:14px}
+.quick-grid button{background:#fff;border:1px solid #e8e8ed;color:#333336;border-radius:15px;padding:12px 13px;min-height:54px;box-shadow:0 2px 7px #00000004;font-weight:600}
+.quick-grid button:hover{background:#f9f9fb;border-color:#d5d5dc}
+.quick-grid button span{background:#f1f1f4;color:#424245;border-radius:9px}
+.home-panel{background:#fff;border:1px solid #e8e8ed;border-radius:21px;padding:17px 18px 5px;margin:14px 0;box-shadow:0 2px 8px #00000004}
+.home-panel .row{border-color:#f0f0f2;min-height:62px}
+.home-panel .row:hover,.list .row:hover{background:#fafafd}
+.text-action{color:#0071e3;font-weight:600}
+.period-switch{background:#f1f1f4;border-radius:10px}
+.period-switch button.on{background:#fff;color:#0071e3;box-shadow:0 1px 4px #00000012}
+.chart-legend{color:#86868b}
+.cash-track{background:#f0f0f2}
+.cash-in{background:#30a46c}.cash-out{background:#e4ad55}
+.cash-row{border-color:#f0f0f2}
+.tools-panel{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:17px;margin:20px 2px 5px}
+.tools-panel button{background:#f5f5f7;border:1px solid #e8e8ed;color:#333336;border-radius:12px}
+.tools-panel button:hover{background:#ebebef}
+.restore-label{color:#86868b}
+.restore-label input{background:#f5f5f7;border-color:#e5e5ea;border-radius:12px}
+nav{background:#ffffffeb;border-top:1px solid #e5e5ea;box-shadow:0 -5px 24px #00000008;backdrop-filter:saturate(180%) blur(22px)}
+nav button{color:#86868b;font-weight:600;letter-spacing:-.01em}
+nav button.on{background:#edf4fc;color:#0071e3}
+.list{background:#fff;border-color:#e8e8ed;border-radius:18px;box-shadow:0 2px 8px #00000004}
+.row+.row{border-color:#f0f0f2}
+button{transition:background .16s,border-color .16s,transform .16s}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #0071e34a;outline-offset:2px}
+.pri{background:#0071e3;color:#fff}
+.pri:hover{background:#0077ed}
+input,select,textarea{background:#f5f5f7;border-color:#e5e5ea;border-radius:12px}
+dialog{border:1px solid #e5e5ea;border-radius:24px;box-shadow:0 24px 70px #00000024}
+.auth{background:#fff;border:1px solid #e8e8ed;border-radius:24px;box-shadow:0 12px 40px #0000000c}
+@media(min-width:680px){.overview-grid{gap:14px}.quick-grid{gap:12px}}
+@media(max-width:420px){main{padding-top:18px}.balance-card{padding:19px}.overview-tile{padding:13px}.home-panel{padding-left:14px;padding-right:14px}}
+
 </style></head><body><main id="v">Đang mở sổ…</main><nav id="nav"></nav><dialog id="dg"></dialog>
 <script>
 let R={},tab="home",cur=null,q="",per=7,ready=false,supa=null,user=null,channel=null;
