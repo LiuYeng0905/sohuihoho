@@ -66,6 +66,71 @@ details .list{border:0;box-shadow:none;padding:0}
 @media(max-width:380px){main{padding-left:12px;padding-right:12px}.stats{gap:8px}.stats>div{padding:11px}.stats b{font-size:1rem}nav button{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,.bar,.pri{display:none}main{max-width:none;padding:0}}
+
+/* Hoho friendly dashboard */
+body{background:#f6f8f2}
+main{max-width:900px;padding-top:20px}
+.account{background:transparent;border:0;border-radius:0;padding:2px 2px 14px;margin-bottom:4px}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 2px 18px}
+.welcome h1{font-size:1.75rem;margin:5px 0 4px;letter-spacing:-.04em}
+.welcome p{margin:0;color:var(--mute);font-size:.94rem}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.11em;color:#72917d}
+.welcome-mark{width:58px;height:58px;border-radius:21px;background:#e5f1e6;display:grid;place-items:center;font-size:1.8rem;flex:none}
+.balance-card{padding:19px 20px 15px;border-radius:23px;background:linear-gradient(125deg,#347b61,#559775);color:white;box-shadow:0 10px 25px #347b6126;margin-bottom:25px}
+.balance-top,.balance-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.balance-top{font-size:.9rem;color:#e8f4eb}
+.balance-icon{width:34px;height:34px;border-radius:12px;background:#ffffff25;display:grid;place-items:center}
+.balance-card>strong{display:block;font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:5px 0 2px}
+.balance-card>small{color:#e1efe5}
+.balance-bottom{border-top:1px solid #ffffff38;margin-top:15px;padding-top:12px;font-size:.84rem;color:#e7f2e9}
+.balance-bottom b{font-size:.96rem;color:white}
+.section-heading{margin:0 0 12px}
+.section-heading h2,.quick-actions h2,.home-panel h2{font-size:1.12rem;margin:3px 0 0}
+.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.overview-tile{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto auto;align-items:center;text-align:left;gap:1px 10px;background:white;border:1px solid #e9eee7;border-radius:18px;padding:13px;min-height:112px;box-shadow:0 3px 12px #29453208}
+.overview-tile:active{transform:scale(.985)}
+.tile-icon{grid-row:1/4;width:36px;height:36px;border-radius:13px;display:grid;place-items:center;font-size:1.08rem}
+.tile-icon.mint{background:#e6f3e9}.tile-icon.peach{background:#fff0e5}.tile-icon.rose{background:#ffeded}.tile-icon.butter{background:#fff5d9}
+.tile-label{font-size:.78rem;color:#75847a;font-weight:600}
+.overview-tile b{font-size:1.06rem;line-height:1.35;color:#2c4436;overflow-wrap:anywhere}
+.overview-tile small{font-size:.7rem;line-height:1.25}
+.quick-actions{margin:0 0 24px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.quick-grid button{background:#edf4ed;border:1px solid #e3ece3;color:#345d45;text-align:left;font-size:.82rem;padding:10px 11px;display:flex;align-items:center;gap:8px}
+.quick-grid button span{width:25px;height:25px;border-radius:9px;background:white;display:grid;place-items:center;font-size:1rem}
+.home-panel{background:white;border:1px solid #e9eee7;border-radius:19px;padding:15px 15px 4px;margin:12px 0}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.panel-heading h2{font-size:1.04rem}
+.text-action{background:transparent;color:#39785b;padding:5px 0;min-height:36px;font-size:.78rem;white-space:nowrap}
+.home-panel .list{border:0;border-radius:0;box-shadow:none;padding:0}
+.home-panel .row{min-height:58px;padding:11px 0}
+.empty-note{font-size:.86rem;color:var(--mute);padding:8px 0 12px}
+.period-switch{display:flex;gap:3px;background:#f0f4ef;padding:3px;border-radius:11px}
+.period-switch button{min-height:30px;padding:4px 8px;border-radius:8px;font-size:.7rem;background:transparent;color:#748177}
+.period-switch button.on{background:white;color:#347b61;box-shadow:0 1px 4px #243c2917}
+.chart-legend{display:flex;gap:15px;font-size:.72rem;color:var(--mute);margin:8px 0 13px}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-legend i{width:8px;height:8px;border-radius:50%}
+.legend-in{background:#5b9b75}.legend-out{background:#e6b45c}
+.cash-row{padding:9px 0;border-top:1px solid #f0f2ee}
+.cash-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.cash-row-top b{font-size:.82rem}.cash-row-top small{font-size:.7rem;text-align:right}
+.cash-track{height:6px;border-radius:10px;background:#f0f3ef;overflow:hidden;margin:4px 0}
+.cash-track i{display:block;height:100%;border-radius:10px}
+.cash-in{background:#5b9b75}.cash-out{background:#e6b45c}
+.tools-panel{margin:18px 2px 5px;padding:15px;background:#edf3ec;border-radius:17px}
+.tools-panel>div:first-child b{display:block;font-size:.9rem}
+.tools-panel>div:first-child small{font-size:.76rem;margin-top:2px}
+.tools-panel .bar{margin:10px 0 4px}
+.tools-panel button{background:white;font-size:.78rem;min-height:38px;padding:8px 12px}
+.restore-label{font-size:.76rem;margin:8px 0 0}
+.restore-label input{font-size:.76rem;padding:8px;min-height:40px}
+nav{justify-content:space-around;padding-top:8px}
+nav button{font-size:.7rem;max-width:150px}
+nav button.on{background:#e8f2e9;color:#347b61}
+@media(min-width:680px){.overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.balance-card{padding:22px 24px 17px}}
+@media(max-width:420px){.welcome h1{font-size:1.55rem}.balance-card{padding:17px}.overview-tile{padding:11px;grid-template-columns:32px 1fr;gap:1px 8px}.tile-icon{width:32px;height:32px}.panel-heading{align-items:flex-start}.cash-row-top{align-items:flex-start;flex-direction:column;gap:2px}.cash-row-top small{text-align:left}}
+
 </style></head><body><main id="v">Đang mở sổ…</main><nav id="nav"></nav><dialog id="dg"></dialog>
 <script>
 let R={},tab="home",cur=null,q="",per=7,ready=false,supa=null,user=null,channel=null;
@@ -117,8 +182,22 @@ const stats=a=>`<div class="stats">${a.map(([l,v,c=""])=>`<div><small>${l}</smal
 const match=s=>s.toLowerCase().includes(q.toLowerCase());
 const search=()=>`<input id="q" placeholder="Tìm…" value="${esc(q)}">`;
 function view(){const C=cells(),F=flows(),debts=C.filter(c=>c.debt),fee=sum(all("h"),h=>h.fee),ot=k=>sum(all("c").filter(c=>c.kind===k),c=>c.amt);
- if(tab==="home"){const g={};F.forEach(f=>{const k=f.on.slice(0,per);g[k]??=[0,0];g[k][0]+=f.in;g[k][1]+=f.out});const K=Object.keys(g).sort().slice(-7),max=Math.max(1,...K.flatMap(k=>g[k]));
-  return`<h1>Sổ Hụi</h1>`+stats([["Dây đang chạy",all("d").filter(d=>d.status==="Đang chạy").length],["Hội viên",all("m").length],["Phải thu",fm(sum(C,c=>c.due))],["Đã thu",fm(sum(C,c=>c.paid)),"g"],["Công nợ còn thiếu",fm(sum(debts,c=>c.debt)),"r"],["Đã giao người hốt",fm(sum(all("h").filter(h=>h.sent==="1"),net))],["Thu nhập chủ hụi",fm(fee+ot("thu")),"g"],["Chi phí",fm(ot("chi")),"a"],["Tiền đang giữ",fm(sum(F,f=>f.in-f.out))]])+`<h2>Dòng tiền</h2><div class="bar">${[[10,"Ngày"],[7,"Tháng"],[4,"Năm"]].map(([n,l])=>`<button data-per="${n}" class="${per==n?"on":""}">${l}</button>`).join("")}</div><small>Xanh: thu vào. Vàng: chi ra.</small>`+list(K.map(k=>`<div style="padding:10px 0">${vn(k)}<small>Thu ${fm(g[k][0])}, chi ${fm(g[k][1])}</small><div class="c" style="width:${g[k][0]/max*100}%"></div><div class="c o" style="width:${g[k][1]/max*100}%"></div></div>`),"Chưa có giao dịch.")+`<div class="bar"><button id="xl">Xuất Excel</button><button id="bk">Sao lưu</button><label>Khôi phục từ file sao lưu<input type="file" id="rf" accept=".json"></label></div>`}
+ if(tab==="home"){
+  const g={};F.forEach(f=>{const k=f.on.slice(0,per);g[k]??=[0,0];g[k][0]+=f.in;g[k][1]+=f.out});
+  const K=Object.keys(g).sort().slice(-6),max=Math.max(1,...K.flatMap(k=>g[k]));
+  const active=all("d").filter(d=>d.status==="Đang chạy"),owed=sum(debts,c=>c.debt),held=sum(F,f=>f.in-f.out);
+  const pending=debts.slice().sort((a,b)=>b.debt-a.debt).slice(0,3);
+  const activeRows=active.slice(0,3).map(d=>row(d.name,`${all("h").filter(h=>h.d===d.id).length}/${d.slots.length} kỳ đã khui · ${d.slots.length} phần`,fm(d.face),"",`data-day="${d.id}"`));
+  return `<section class="welcome"><div class="welcome-copy"><span class="eyebrow">SỔ QUẢN LÝ CỦA ANH</span><h1>Sổ Hụi Hoho</h1><p>Mọi khoản thu chi, dây hụi đều trong tầm tay.</p></div><div class="welcome-mark">🌿</div></section>`
+  +`<section class="balance-card"><div class="balance-top"><span>Tiền đang giữ</span><span class="balance-icon">💰</span></div><strong>${fm(held)}</strong><small>Số tiền thu vào trừ đi các khoản chi</small><div class="balance-bottom"><span>Thu nhập chủ hụi</span><b>${fm(fee+ot("thu"))}</b></div></section>`
+  +`<div class="section-heading"><div><span class="eyebrow">TÌNH HÌNH HIỆN TẠI</span><h2>Nhìn nhanh sổ hụi</h2></div></div>`
+  +`<section class="overview-grid"><button class="overview-tile" data-tab="day"><span class="tile-icon mint">📒</span><span class="tile-label">Dây đang chạy</span><b>${active.length}</b><small>Quản lý các dây hụi</small></button><button class="overview-tile" data-tab="mem"><span class="tile-icon peach">👥</span><span class="tile-label">Hội viên</span><b>${all("m").length}</b><small>Danh sách hội viên</small></button><button class="overview-tile" data-tab="debt"><span class="tile-icon rose">⏳</span><span class="tile-label">Còn phải thu</span><b>${fm(owed)}</b><small>${debts.length} khoản chưa đủ</small></button><button class="overview-tile" data-tab="cash"><span class="tile-icon butter">💵</span><span class="tile-label">Đã thu</span><b>${fm(sum(C,c=>c.paid))}</b><small>Tiền hội viên đã đóng</small></button></section>`
+  +`<section class="quick-actions"><div><span class="eyebrow">TRUY CẬP NHANH</span><h2>Anh muốn làm gì?</h2></div><div class="quick-grid"><button data-tab="day"><span>＋</span>Tạo / xem dây hụi</button><button data-tab="mem"><span>＋</span>Thêm hội viên</button><button data-tab="debt"><span>↗</span>Kiểm tra công nợ</button><button data-tab="cash"><span>＋</span>Ghi thu chi</button></div></section>`
+  +`<section class="home-panel"><div class="panel-heading"><div><span class="eyebrow">CẦN THEO DÕI</span><h2>Các khoản còn thiếu</h2></div><button class="text-action" data-tab="debt">Xem tất cả ›</button></div>${pending.length?list(pending.map(c=>row(name(c.m),`${c.d.name} · Kỳ ${c.k}`,fm(c.debt),"r",`data-day="${c.d.id}" data-go="${c.k}"`)),""):`<p class="empty-note">🎉 Hiện không có khoản công nợ nào.</p>`}</section>`
+  +`<section class="home-panel"><div class="panel-heading"><div><span class="eyebrow">ĐANG HOẠT ĐỘNG</span><h2>Dây hụi của anh</h2></div><button class="text-action" data-tab="day">Xem tất cả ›</button></div>${activeRows.length?list(activeRows.join(""),""):`<p class="empty-note">Chưa có dây hụi đang chạy.</p>`}</section>`
+  +`<section class="home-panel cash-panel"><div class="panel-heading"><div><span class="eyebrow">THU VÀO & CHI RA</span><h2>Dòng tiền</h2></div><div class="period-switch">${[[10,"Ngày"],[7,"Tháng"],[4,"Năm"]].map(([n,l])=>`<button data-per="${n}" class="${per==n?"on":""}">${l}</button>`).join("")}</div></div><div class="chart-legend"><span><i class="legend-in"></i>Thu vào</span><span><i class="legend-out"></i>Chi ra</span></div>${K.length?K.map(k=>`<div class="cash-row"><div class="cash-row-top"><b>${vn(k)}</b><small>Thu ${fm(g[k][0])} · Chi ${fm(g[k][1])}</small></div><div class="cash-track"><i class="cash-in" style="width:${g[k][0]/max*100}%"></i></div><div class="cash-track"><i class="cash-out" style="width:${g[k][1]/max*100}%"></i></div></div>`).join(""):`<p class="empty-note">Chưa có giao dịch để thống kê.</p>`}</section>`
+  +`<section class="tools-panel"><div><b>Quản lý dữ liệu</b><small>Sao lưu hoặc xuất sổ ra file.</small></div><div class="bar"><button id="xl">Xuất Excel</button><button id="bk">Sao lưu</button></div><label class="restore-label">Khôi phục từ file sao lưu<input type="file" id="rf" accept=".json"></label></section>`;
+ }
  if(tab==="day"&&cur&&R[cur]){const d=R[cur];return`<div class="bar"><button data-tab="day">‹ Danh sách</button><button id="ed">Sửa dây</button></div><h1>${esc(d.name)}</h1><small>${fm(d.face)} một phần, ${d.slots.length} phần, ${new Set(d.slots).size} hội viên, ${d.status}. ${esc(d.note)}</small>`+loi(d)+d.slots.map((_,i)=>{const k=i+1,h=hot(d,k);return`<details data-k="${k}"${open[k]?" open":""}><summary style="padding:12px 0;cursor:pointer"><b>Kỳ ${k}</b>, ${vn(date(d,k))}<small>${h?.old?esc(name(d.slots[h.s]))+" đã hốt trước khi ghi sổ":h?`${esc(name(d.slots[h.s]))} hốt ${fm(net(h))}, ${h.sent==="1"?"đã giao":"chưa giao"}. Thăm ${fm(h.bid)}, hoa hồng ${fm(h.fee)}, trừ ${fm(h.cut)}. ${esc(h.note)}`:"Chưa khui"}</small></summary><div class="bar"><button class="pri" data-hot="${k}">${h?.old?"Ghi tiền kêu":h?"Giao tiền / hủy":"Khui kỳ"}</button></div>`+list(d.slots.map((m,s)=>{const c=cell(d,k,s);return row((s+1)+". "+name(m),c.st+(h?", phải đóng "+fm(c.due):""),fm(c.paid),c.c,`data-pay="${k},${s}"`)}),"")+`</details>`}).join("")}
  if(tab==="day")return`<h1>Dây hụi</h1><div class="bar"><button class="pri" id="add">Tạo dây</button></div>`+search()+list(all("d").filter(d=>match(d.name)).map(d=>row(d.name,`${d.status}, ${all("h").filter(h=>h.d===d.id).length}/${d.slots.length} kỳ đã khui`,fm(d.face),"",`data-day="${d.id}"`)),"Chưa có dây nào. Bấm Tạo dây để bắt đầu.");
  if(tab==="mem"&&cur&&R[cur]){const m=R[cur],mine=C.filter(c=>c.m===m.id),ids=all("d").filter(d=>d.slots.includes(m.id));return`<div class="bar"><button data-tab="mem">‹ Danh sách</button><button id="ed">Sửa</button></div><h1>${esc(m.name)}</h1><small>${esc([m.phone,m.addr,m.note].filter(Boolean).join(", "))}</small>`+stats([["Công nợ",fm(sum(mine,c=>c.debt)),"r"],["Đã đóng",fm(sum(mine,c=>c.paid))]])+`<h2>Dây tham gia</h2>`+list(ids.map(d=>row(d.name,d.slots.filter(x=>x===m.id).length+" phần","","",`data-day="${d.id}"`)),"Chưa tham gia dây nào.")+`<h2>Lịch sử đóng và hốt</h2>`+list([...all("p").filter(p=>R[p.d].slots[p.s]===m.id).map(p=>row(`Đóng, ${name(p.d)} kỳ ${p.k}`,`${vn(p.on)}, ${p.how}. ${p.note}`,fm(p.amt),"g")),...all("h").filter(h=>!h.old&&R[h.d].slots[h.s]===m.id).map(h=>row(`Hốt, ${name(h.d)} kỳ ${h.k}`,h.sent==="1"?"Đã giao "+vn(h.on):"Chưa giao",fm(net(h))))],"Chưa có giao dịch.")}
